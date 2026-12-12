@@ -54,3 +54,26 @@ def test_completed_counts_as_closed_like_done():
     assert summary["Acme"]["total"] == 3
     assert summary["Acme"]["open"] == 1
     assert summary["Acme"]["open_titles"] == ["C"]
+
+
+from digest import is_closed, parse_date
+
+
+def test_no_open_tasks_has_no_next_due():
+    rows = [{"client": "Acme", "title": "Done thing", "status": "closed",
+             "due_date": "2026-10-20", "owner": "Bassam"}]
+    summary = summarise(rows, date(2026, 10, 28))
+    assert summary["Acme"]["open"] == 0
+    assert summary["Acme"]["next_due"] is None
+    assert "next due —" in render_digest(summary, date(2026, 10, 28))
+
+
+def test_blank_due_date_is_open_but_never_overdue():
+    rows = [{"client": "Acme", "title": "No date", "status": "open",
+             "due_date": "", "owner": "Bassam"}]
+    summary = summarise(rows, date(2026, 10, 28))
+    assert summary["Acme"]["open"] == 1
+    assert summary["Acme"]["overdue"] == 0
+    assert parse_date("") is None
+    assert parse_date(None) is None
+    assert is_closed(" Complete ") and not is_closed("in progress")

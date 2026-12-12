@@ -39,10 +39,20 @@ Harbor Realty: 2 open of 3 total, 0 overdue, next due 2026-10-28
 - `digest.py` — grouping, overdue logic, and plain-text digest (no framework dependency)
 - `app.py` — Flask dashboard using the same logic
 - `tasks.csv` — sample dataset of 8 tasks across 3 clients (sample data only)
-- `requirements.txt` — Flask
+- `requirements.txt` — Flask, plus pytest for the tests (pinned)
 
 ## Try your own data
 
 Replace `tasks.csv` with your own export keeping the same columns
 (`id,client,title,status,due_date,owner`). Status `done` counts as closed;
 anything else counts as open.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
