@@ -38,3 +38,19 @@ def test_render_digest_matches_expected_lines():
     assert "  OVERDUE: Deliver edited property photos" in digest
     assert "Harbor Realty: 2 open of 3 total, 0 overdue, next due 2026-10-28" in digest
     assert "Northwind Studio: 2 open of 2 total, 1 overdue, next due 2026-10-25" in digest
+
+
+def test_completed_counts_as_closed_like_done():
+    from datetime import date
+    rows = [
+        {"client": "Acme", "title": "A", "status": "completed",
+         "due_date": "2026-10-20", "owner": "Bassam"},
+        {"client": "Acme", "title": "B", "status": "Done",
+         "due_date": "2026-10-20", "owner": "Bassam"},
+        {"client": "Acme", "title": "C", "status": "open",
+         "due_date": "2026-10-27", "owner": "Bassam"},
+    ]
+    summary = summarise(rows, date(2026, 10, 28))
+    assert summary["Acme"]["total"] == 3
+    assert summary["Acme"]["open"] == 1
+    assert summary["Acme"]["open_titles"] == ["C"]

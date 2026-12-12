@@ -27,6 +27,14 @@ def load_tasks(path):
         return list(csv.DictReader(handle))
 
 
+# Statuses that mean a task is finished, in any spelling the CSV uses.
+CLOSED_STATUSES = {"done", "completed", "complete", "closed"}
+
+
+def is_closed(status):
+    return (status or "").strip().lower() in CLOSED_STATUSES
+
+
 def summarise(tasks, today):
     clients = defaultdict(list)
     for task in tasks:
@@ -34,7 +42,7 @@ def summarise(tasks, today):
 
     summary = {}
     for client, rows in clients.items():
-        open_rows = [r for r in rows if r["status"].strip().lower() != "done"]
+        open_rows = [r for r in rows if not is_closed(r["status"])]
         overdue = [
             r for r in open_rows
             if (due := parse_date(r["due_date"])) and due < today
