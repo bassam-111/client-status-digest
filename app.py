@@ -1,7 +1,7 @@
 """One-page Flask view of the client status digest (same logic as digest.py)."""
 from datetime import date
 
-from flask import Flask, render_template_string
+from flask import Flask, abort, render_template_string, request
 
 from digest import load_tasks, summarise
 
@@ -29,9 +29,16 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6p
 
 @app.route("/")
 def index():
+    raw = request.args.get("today")
+    try:
+        today = date.fromisoformat(raw) if raw else date.today()
+        summary = summarise(load_tasks("tasks.csv"), today)
+    except ValueError as exc:
+        abort(400, str(exc))
+    except OSError as exc:
+        abort(500, f"Could not load tasks.csv: {exc}")
     return render_template_string(
-        TEMPLATE, summary=summarise(load_tasks("tasks.csv"), date.today()),
-        today=date.today().isoformat(),
+        TEMPLATE, summary=summary, today=today.isoformat(),
     )
 
 
