@@ -15,7 +15,7 @@ Built with **Python, Flask, HTML/CSS** — skills on the resume, nothing extra c
 pip install -r requirements.txt
 
 # CLI digest (uses a fixed date for the demo so output is reproducible)
-python digest.py tasks.csv 2026-12-12
+python digest.py tasks.csv 2027-01-16
 
 # Web dashboard
 python app.py
@@ -24,14 +24,14 @@ python app.py
 
 ## Sample output
 
-Short digest example from `python digest.py tasks.csv 2026-12-12`:
+Short digest example from `python digest.py tasks.csv 2027-01-16`:
 
 ```text
-Client status digest as of 2026-12-12
+Client status digest as of 2027-01-16
 
-Acme Media: 2 open of 3 total, 1 overdue, next due 2026-12-11
+Acme Media: 2 open of 3 total, 1 overdue, next due 2027-01-15
   OVERDUE: Deliver edited property photos
-Harbor Realty: 2 open of 3 total, 0 overdue, next due 2026-12-12
+Harbor Realty: 2 open of 3 total, 0 overdue, next due 2027-01-16
 ```
 
 ## Files
@@ -39,8 +39,8 @@ Harbor Realty: 2 open of 3 total, 0 overdue, next due 2026-12-12
 - `digest.py` — grouping, overdue logic, and plain-text digest (no framework dependency)
 - `app.py` — Flask dashboard using the same logic
 - `tasks.csv` — sample dataset of 8 tasks across 3 clients (sample data
-  only; fixed Dec 2026 dates, so pass `2026-12-12` as above — or
-  `?today=2026-12-12` on the web dashboard — to reproduce the sample mix
+  only; fixed Jan 2027 dates, so pass `2027-01-16` as above — or
+  `?today=2027-01-16` on the web dashboard — to reproduce the sample mix
   on a later date instead of everything reading overdue)
 - `requirements.txt` — Flask, plus pytest for the tests (pinned)
 

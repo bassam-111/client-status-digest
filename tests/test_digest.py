@@ -9,35 +9,35 @@ from digest import load_tasks, render_digest, summarise
 
 
 def test_summarise_uses_sample_data_counts():
-    summary = summarise(load_tasks("tasks.csv"), date(2026, 12, 12))
+    summary = summarise(load_tasks("tasks.csv"), date(2027, 1, 16))
 
     assert summary["Acme Media"] == {
         "total": 3,
         "open": 2,
         "overdue": 1,
-        "next_due": "2026-12-11",
+        "next_due": "2027-01-15",
         "overdue_titles": ["Deliver edited property photos"],
         "open_titles": ["Deliver edited property photos", "Send final invoice"],
     }
     assert summary["Harbor Realty"]["total"] == 3
     assert summary["Harbor Realty"]["open"] == 2
     assert summary["Harbor Realty"]["overdue"] == 0
-    assert summary["Harbor Realty"]["next_due"] == "2026-12-12"
+    assert summary["Harbor Realty"]["next_due"] == "2027-01-16"
     assert summary["Northwind Studio"]["overdue_titles"] == [
         "Follow up on revision request"
     ]
 
 
 def test_render_digest_matches_expected_lines():
-    summary = summarise(load_tasks("tasks.csv"), date(2026, 12, 12))
+    summary = summarise(load_tasks("tasks.csv"), date(2027, 1, 16))
 
-    digest = render_digest(summary, date(2026, 12, 12))
+    digest = render_digest(summary, date(2027, 1, 16))
 
-    assert "Client status digest as of 2026-12-12" in digest
-    assert "Acme Media: 2 open of 3 total, 1 overdue, next due 2026-12-11" in digest
+    assert "Client status digest as of 2027-01-16" in digest
+    assert "Acme Media: 2 open of 3 total, 1 overdue, next due 2027-01-15" in digest
     assert "  OVERDUE: Deliver edited property photos" in digest
-    assert "Harbor Realty: 2 open of 3 total, 0 overdue, next due 2026-12-12" in digest
-    assert "Northwind Studio: 2 open of 2 total, 1 overdue, next due 2026-12-09" in digest
+    assert "Harbor Realty: 2 open of 3 total, 0 overdue, next due 2027-01-16" in digest
+    assert "Northwind Studio: 2 open of 2 total, 1 overdue, next due 2027-01-13" in digest
 
 
 def test_completed_counts_as_closed_like_done():
@@ -65,7 +65,7 @@ def test_no_open_tasks_has_no_next_due():
     summary = summarise(rows, date(2026, 10, 28))
     assert summary["Acme"]["open"] == 0
     assert summary["Acme"]["next_due"] is None
-    assert "next due —" in render_digest(summary, date(2026, 12, 12))
+    assert "next due —" in render_digest(summary, date(2027, 1, 16))
 
 
 def test_blank_due_date_is_open_but_never_overdue():
